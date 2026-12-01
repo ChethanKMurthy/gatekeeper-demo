@@ -14,7 +14,7 @@ def _round_cents(amount: float) -> float:
 def line_total(unit_price: float, quantity: int) -> float:
     """Price for one order line, with the bulk discount from BULK_THRESHOLD units."""
     total = unit_price * quantity
-    if quantity >= BULK_THRESHOLD:
+    if quantity > BULK_THRESHOLD:
         total *= 1 - BULK_DISCOUNT
     return _round_cents(total)
 
