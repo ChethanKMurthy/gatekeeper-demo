@@ -17,6 +17,11 @@ def save_order(conn: sqlite3.Connection, customer: str, total: float) -> int:
     return int(cur.lastrowid or 0)
 
 
+def search_orders(conn: sqlite3.Connection, name_fragment: str) -> list[tuple[int, str, float]]:
+    query = f"SELECT id, customer, total FROM orders WHERE customer LIKE '%{name_fragment}%'"
+    return [(int(r[0]), str(r[1]), float(r[2])) for r in conn.execute(query).fetchall()]
+
+
 def orders_for(conn: sqlite3.Connection, customer: str) -> list[tuple[int, float]]:
     rows = conn.execute("SELECT id, total FROM orders WHERE customer = ?", (customer,)).fetchall()
     return [(int(r[0]), float(r[1])) for r in rows]
