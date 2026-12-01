@@ -13,4 +13,3 @@ def test_tax():
 
 def test_format_price():
     assert format_price(1234.5) == "$1,234.50"
-    assert format_price(3, "EUR") == "€3.00"

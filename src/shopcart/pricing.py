@@ -24,6 +24,5 @@ def with_tax(amount: float, country: str) -> float:
     return _round_cents(amount * (1 + rate))
 
 
-def format_price(amount: float, currency: str = "USD") -> str:
-    symbol = {"USD": "$", "EUR": "€", "INR": "₹"}.get(currency, currency + " ")
-    return f"{symbol}{amount:,.2f}"
+def format_price(amount: float) -> str:
+    return f"${amount:,.2f}"
