@@ -11,12 +11,15 @@ def _round_cents(amount: float) -> float:
     return round(amount + 1e-9, 2)
 
 
+def _apply_bulk_discount(total: float, quantity: int) -> float:
+    if quantity >= BULK_THRESHOLD:
+        return total * (1 - BULK_DISCOUNT)
+    return total
+
+
 def line_total(unit_price: float, quantity: int) -> float:
     """Price for one order line, with the bulk discount from BULK_THRESHOLD units."""
-    total = unit_price * quantity
-    if quantity >= BULK_THRESHOLD:
-        total *= 1 - BULK_DISCOUNT
-    return _round_cents(total)
+    return _round_cents(_apply_bulk_discount(unit_price * quantity, quantity))
 
 
 def with_tax(amount: float, country: str) -> float:
